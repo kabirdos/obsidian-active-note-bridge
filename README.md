@@ -48,6 +48,14 @@ Point your agent at the temp file. For example, in a Claude Code `CLAUDE.md`:
 
 On Windows, swap that path for the one shown in the plugin settings.
 
+### No silent switching mid-task
+
+The temp file is a single global pointer — it always reflects whatever note has focus _right now_. That's deliberate, but it means a naive agent could quietly retarget itself if you click a different note while it's still working.
+
+The recommended convention above avoids that: the agent **resolves the path once when a request first refers to "this note," states it back to you, and freezes it for the rest of that request** — it does not re-read the file mid-task. So if you switch notes in Obsidian while the agent is working, it keeps acting on the note you originally pointed it at, rather than silently jumping to the new one. Each _new_ request re-reads the file fresh, so you can still point it at a different note between requests.
+
+(The plugin helps here too: when focus moves to a non-file pane like an embedded terminal, it **keeps the last note** instead of clearing the pointer — so the agent can still resolve "this note" after you click into the terminal.)
+
 ## A note on privacy
 
 This plugin writes the path of your active note to a file **outside the vault** (a system temp directory by default), which is readable by other processes on your machine. That's intentional — it's how the terminal/agent reads it — but be aware of it on shared machines. It writes only the file _path_, never the note's contents.
