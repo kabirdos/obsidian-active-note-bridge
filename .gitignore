@@ -1,0 +1,7 @@
+# Obsidian plugin runtime / local data
+data.json
+
+# OS / editor cruft
+.DS_Store
+node_modules/
+*.log

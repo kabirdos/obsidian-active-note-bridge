@@ -1,0 +1,9 @@
+{
+  "id": "active-note-bridge",
+  "name": "Active Note Bridge",
+  "version": "1.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Writes the active note's path to a temp file (default /tmp/obsidian-active-note on macOS/Linux, %TEMP%\\obsidian-active-note on Windows; configurable) so a terminal or Claude Code can tell which note you're viewing.",
+  "author": "Craig dos Santos",
+  "isDesktopOnly": true
+}
